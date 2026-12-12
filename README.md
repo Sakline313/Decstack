@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# 🧱 Dev Stack Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Dev Stack Builder** is an interactive web application designed to help developers explore modern frontend, backend, database, language, styling, and DevOps technologies side-by-side and assemble their ideal project tech stack.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [Dev Stack Builder on Vercel](https://devstack-two-pi.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🛠️ Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React.js** (with TypeScript)
+- **Tailwind CSS**
+- **Vite**
+- **React-Toastify** (for real-time notifications)
+- **Lucide React** (for clean UI icons)
+- **JSON** (for structured technology data)
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## ✨ Key Features
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+1. **Interactive Stack Builder & Live Sidebar:** Browse categorized technology cards with ratings and difficulty badges, and add selected tools directly into a live **Your Stack** sidebar panel.
+2. **Duplicate Prevention & Toast Notifications:** Prevents adding the same technology more than once and displays instant toast alerts for adding, duplicate warnings, removing individual items, or clearing the entire stack.
+3. **Fully Responsive UI & Shared Gradient Theme:** Adapts seamlessly across mobile (with a collapsible hamburger menu), tablet, and desktop screens, styled with a single customizable CSS gradient variable.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## ❓ React Core Questions & Answers
+
+### 1. What is JSX, and why is it used in React?
+JSX (JavaScript XML) is a syntax extension for JavaScript that allows us to write HTML-like code directly inside React components. It makes building and visualizing the UI structure much easier, cleaner, and more readable alongside JavaScript logic.
+
+### 2. What is the difference between props and state?
+- **Props** (short for properties) are read-only data passed down from a parent component to a child component. A child component cannot modify the props it receives.
+- **State** is internal, mutable data managed inside a component itself. Whenever state changes, React automatically re-renders that component to update the UI.
+
+### 3. What does the `useState` hook do, and where did you use it in this project?
+The `useState` hook lets functional components store and update state variables. In this project, I used `useState` to:
+- Store the fetched `technologies` array from the JSON file.
+- Keep track of the user's `selectedStack` items.
+- Manage the `loading` spinner state while data is being fetched.
+- Toggle the mobile hamburger navigation menu (`isMobileMenuOpen`).
+
+### 4. What does the `useEffect` hook do, and why did you need it to load the JSON data?
+The `useEffect` hook allows components to perform side effects such as fetching data, updating the DOM, or setting up timers after rendering. I needed `useEffect` with an empty dependency array (`[]`) to fetch `/technologies.json` once when the component first mounts, preventing infinite re-render loops.
+
+### 5. Why does every item in a `.map()` list need a unique `key` prop?
+A unique `key` prop helps React identify which specific items in a list have been added, changed, or removed. This allows React to update only the modified elements in the DOM efficiently instead of re-rendering the entire list.
+
+### 6. What is conditional rendering? Show one place you used it.
+Conditional rendering means showing or hiding different UI elements depending on a specific condition. In `StackSidebar.tsx`, I used conditional rendering (`selectedStack.length === 0 ? (...) : (...)`) to display an empty stack message when no technology is selected, and render the list of selected technologies along with the "Remove All" button once items are added.
+
+### 7. How do you pass data from a parent component to a child component, and how does a child send something back to the parent?
+- **Parent to Child:** Data is passed down via **props** as attributes on the child component tag (e.g., `<TechCard tech={tech} isAdded={...} />`).
+- **Child to Parent:** The parent passes a callback function down as a prop (e.g., `onAddToStack={handleAddToStack}`), and the child calls that function with the relevant data when an event (like a button click) happens.
